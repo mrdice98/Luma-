@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --luma-bg: #F7F8FA;
+    --luma-surface: #121014;
+    --luma-surface-2: #18151B;
+    --luma-surface-3: #201C24;
+    --luma-border: rgba(13, 3, 3, 0.12);
+    --luma-border-strong: rgba(13, 3, 3, 0.22);
+    --luma-text: #0D0303;
+    --luma-lime: #BBEF1F;
+    --luma-pink: #FF0055;
+    --luma-accent: #FF5A1F;
+    --luma-accent-hover: #FF703D;
+    --luma-purple: #8B5CF6;
+    --luma-green: #10B981;
+    --luma-red: #EF4444;
+    --luma-amber: #F59E0B;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--luma-bg);
+    color: var(--luma-text);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Oswald', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 0.015em;
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(13, 3, 3, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(13, 3, 3, 0.35);
+}
+
+/* Smooth visible scroller liner for dark chat stream & prompt */
+.chat-scroller {
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) rgba(255, 255, 255, 0.04);
+}
+
+.chat-scroller::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.chat-scroller::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.chat-scroller::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.24);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background-color 150ms ease;
+}
+
+.chat-scroller::-webkit-scrollbar-thumb:hover {
+  background: rgba(187, 239, 31, 0.72);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
